@@ -1,0 +1,25 @@
+[project]
+name = "template-repo"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+lint = ["ruff", "ast-grep-cli"]
+
+[tool.uv]
+package = false
+# Install cooldown: only resolve releases at least 3 days old.
+exclude-newer = "3 days"
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+# Ruff's default rules stay on. Each rule below was promoted from a repeated
+# review comment; the comment says which one.
+extend-select = [
+    "BLE001", # Let exceptions propagate; catch only a specific exception you can handle.
+    "ANN401", # Use typing.Any only where a library forces it (add `# noqa: ANN401` with the reason).
+    "T201",   # Print with rich.print or logging, not the built-in print().
+]

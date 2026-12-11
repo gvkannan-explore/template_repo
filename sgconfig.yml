@@ -1,0 +1,5 @@
+# ast-grep: project-specific rules that Ruff doesn't have. One rule per file in
+# rules/, and a test for it in rule-tests/ with code it must and must not flag.
+ruleDirs: [rules]
+testConfigs:
+  - testDir: rule-tests
